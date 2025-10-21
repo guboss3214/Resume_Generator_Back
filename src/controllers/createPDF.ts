@@ -49,6 +49,13 @@ export const createPDF = async (req: Request, res: Response) => {
       margins: { top: 40, bottom: 40, left: 50, right: 50 },
     })
 
+    const fontPath = path.join(process.cwd(), 'fonts')
+    doc.registerFont(
+      'NotoSans-Regular',
+      path.join(fontPath, 'NotoSans-Regular.ttf')
+    )
+    doc.registerFont('NotoSans-Bold', path.join(fontPath, 'NotoSans-Bold.ttf'))
+
     await new Promise<void>((resolve, reject) => {
       const stream = fs.createWriteStream(filePath)
       doc.pipe(stream)
@@ -70,7 +77,7 @@ export const createPDF = async (req: Request, res: Response) => {
         width: number
       ) => {
         doc
-          .font('Helvetica-Bold')
+          .font('NotoSans-Bold')
           .fontSize(14)
           .fillColor(secondaryColor)
           .text(title, x, y, { width })
@@ -107,7 +114,7 @@ export const createPDF = async (req: Request, res: Response) => {
         let currentX = startX
         let currentY = startY
 
-        doc.font('Helvetica-Bold').fontSize(8)
+        doc.font('NotoSans-Bold').fontSize(8)
 
         skillsList.forEach((skill) => {
           const textWidth = doc.widthOfString(skill)
@@ -143,7 +150,7 @@ export const createPDF = async (req: Request, res: Response) => {
       const photoSize = 80
 
       doc
-        .font('Helvetica-Bold')
+        .font('NotoSans-Bold')
         .fontSize(30)
         .fillColor(secondaryColor)
         .text(fullname, pageMargins.left, headerY + 10, {
@@ -151,7 +158,7 @@ export const createPDF = async (req: Request, res: Response) => {
         })
       doc.moveDown(0.3)
       doc
-        .font('Helvetica')
+        .font('NotoSans-Regular')
         .fontSize(18)
         .fillColor(primaryColor)
         .text(jobTitle, pageMargins.left, doc.y)
@@ -198,7 +205,7 @@ export const createPDF = async (req: Request, res: Response) => {
         contentWidth
       )
       doc
-        .font('Helvetica')
+        .font('NotoSans-Regular')
         .fontSize(10)
         .fillColor(textColor)
         .text(summary.replace(/\r/g, ''), pageMargins.left, currentY, {
@@ -226,33 +233,33 @@ export const createPDF = async (req: Request, res: Response) => {
         rightColumnWidth
       )
       doc
-        .font('Helvetica-Bold')
+        .font('NotoSans-Bold')
         .fontSize(10)
         .fillColor(textColor)
         .text('Phone:', rightColumnX, rightY)
       doc
-        .font('Helvetica')
+        .font('NotoSans-Regular')
         .fillColor(lightTextColor)
         .text(phone, { indent: 4, continued: false })
       doc.moveDown(0.5)
       doc
-        .font('Helvetica-Bold')
+        .font('NotoSans-Bold')
         .fontSize(10)
         .fillColor(textColor)
         .text('Email:', rightColumnX, doc.y)
       doc
-        .font('Helvetica')
+        .font('NotoSans-Regular')
         .fillColor(lightTextColor)
         .text(email, { indent: 4, continued: false })
       doc.moveDown(0.5)
       if (address) {
         doc
-          .font('Helvetica-Bold')
+          .font('NotoSans-Bold')
           .fontSize(10)
           .fillColor(textColor)
           .text('Location:', rightColumnX, doc.y)
         doc
-          .font('Helvetica')
+          .font('NotoSans-Regular')
           .fillColor(lightTextColor)
           .text(address, { indent: 4, continued: false })
       }
@@ -276,7 +283,7 @@ export const createPDF = async (req: Request, res: Response) => {
           rightColumnWidth
         )
         doc
-          .font('Helvetica')
+          .font('NotoSans-Regular')
           .fontSize(10)
           .fillColor(textColor)
           .text(references.replace(/\r/g, ''), rightColumnX, rightY, {
@@ -294,7 +301,7 @@ export const createPDF = async (req: Request, res: Response) => {
         leftColumnWidth
       )
       doc
-        .font('Helvetica')
+        .font('NotoSans-Regular')
         .fontSize(10)
         .fillColor(textColor)
         .text(workExperience.replace(/\r/g, ''), leftColumnX, leftY, {
@@ -313,7 +320,7 @@ export const createPDF = async (req: Request, res: Response) => {
 
       const urlRegex = /(https?:\/\/[^\s]+|www\.[^\s]+)/g
 
-      doc.font('Helvetica').fontSize(10).fillColor(textColor)
+      doc.font('NotoSans-Regular').fontSize(10).fillColor(textColor)
 
       let currentListY = leftY
 
@@ -438,7 +445,7 @@ export const createPDF = async (req: Request, res: Response) => {
           leftColumnWidth
         )
         doc
-          .font('Helvetica')
+          .font('NotoSans-Regular')
           .fontSize(10)
           .fillColor(textColor)
           .text(additionalInfo.replace(/\r/g, ''), leftColumnX, leftY, {
